@@ -1,0 +1,138 @@
+﻿<Page
+    x:Class="Vet_Details.DetailsPage"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:data="using:VetLibrary.Models"
+    xmlns:local="using:Vet_Details.Converters"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    Background="{ThemeResource ApplicationPageBackgroundThemeBrush}"
+    mc:Ignorable="d">
+
+    <Page.Resources>
+        <!--  Converter to bind DateTime to CalendarDatePicker  -->
+        <local:DateTimeToOffsetConverter x:Key="DateTimeToOffsetConverter" />
+    </Page.Resources>
+
+    <Grid Padding="12">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <!--  Title row  -->
+            <RowDefinition Height="*" />
+            <!--  Form row  -->
+            <RowDefinition Height="Auto" />
+            <!--  Buttons row  -->
+        </Grid.RowDefinitions>
+
+        <!--  Background image for styling  -->
+        <Image
+            Grid.RowSpan="4"
+            Opacity="0.2"
+            Source="Assets/background.png"
+            Stretch="UniformToFill" />
+
+        <!--  Title Section  -->
+        <StackPanel
+            x:Name="pnlTitle"
+            Grid.Row="0"
+            Margin="0,0,0,20">
+            <TextBlock
+                x:Name="lblTitle"
+                HorizontalAlignment="Center"
+                FontSize="28"
+                FontWeight="Bold"
+                Text="Pet Details" />
+            <TextBlock
+                x:Name="lblAuthor"
+                HorizontalAlignment="Center"
+                FontSize="16"
+                Text="Created by: Aman Ray" />
+        </StackPanel>
+
+        <!--  Form Section with input fields  -->
+        <StackPanel
+            x:Name="pnlForm"
+            Grid.Row="1"
+            Spacing="12">
+
+            <!--  Name input  -->
+            <StackPanel x:Name="pnlName">
+                <TextBlock x:Name="lblName" Text="Name:" />
+                <TextBox
+                    x:Name="txtName"
+                    PlaceholderText="Enter pet name"
+                    Text="{x:Bind view.Name, Mode=TwoWay}" />
+            </StackPanel>
+
+            <!--  Tag input  -->
+            <StackPanel x:Name="pnlTag">
+                <TextBlock x:Name="lblTag" Text="Tag:" />
+                <TextBox
+                    x:Name="txtTag"
+                    PlaceholderText="Enter pet tag"
+                    Text="{x:Bind view.Tag, Mode=TwoWay}" />
+            </StackPanel>
+
+            <!--  Breed input  -->
+            <StackPanel x:Name="pnlBreed">
+                <TextBlock x:Name="lblBreed" Text="Breed:" />
+                <TextBox
+                    x:Name="txtBreed"
+                    PlaceholderText="Enter breed"
+                    Text="{x:Bind view.Breed, Mode=TwoWay}" />
+            </StackPanel>
+
+            <!--  Species selection dropdown  -->
+            <StackPanel x:Name="pnlSpecies">
+                <TextBlock x:Name="lblSpecies" Text="Species:" />
+                <ComboBox
+                    x:Name="cboSpecies"
+                    DisplayMemberPath="DisplayText"
+                    PlaceholderText="Select Species"
+                    SelectedValue="{x:Bind view.SpeciesID, Mode=TwoWay}"
+                    SelectedValuePath="ID" />
+            </StackPanel>
+
+            <!--  Date of Birth input using CalendarDatePicker  -->
+            <StackPanel x:Name="pnlDOB">
+                <TextBlock x:Name="lblDOB" Text="Date of Birth:" />
+                <CalendarDatePicker x:Name="cdpDOB" Date="{x:Bind view.DOB, Mode=TwoWay, Converter={StaticResource DateTimeToOffsetConverter}}" />
+            </StackPanel>
+
+        </StackPanel>
+
+        <!--  Action Buttons: Save, Delete, Cancel  -->
+        <StackPanel
+            x:Name="pnlButtons"
+            Grid.Row="2"
+            Margin="0,20,0,0"
+            HorizontalAlignment="Center"
+            Orientation="Horizontal"
+            Spacing="12">
+            <Button
+                x:Name="btnSave"
+                Width="100"
+                Click="btnSave_Click"
+                Content="Save" />
+            <Button
+                x:Name="btnDelete"
+                Width="100"
+                Click="btnDelete_Click"
+                Content="Delete" />
+            <Button
+                x:Name="btnCancel"
+                Width="100"
+                Click="btnCancel_Click"
+                Content="Cancel" />
+        </StackPanel>
+
+        <!--  Progress Ring to indicate loading/processing  -->
+        <ProgressRing
+            x:Name="progRing"
+            Width="60"
+            Height="60"
+            HorizontalAlignment="Center"
+            VerticalAlignment="Center"
+            IsActive="False" />
+    </Grid>
+</Page>
